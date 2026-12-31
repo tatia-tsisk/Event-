@@ -1,3 +1,4 @@
+import Countdown from './Countdown'
 import { event } from '../data/event'
 
 function Hero() {
@@ -14,6 +15,7 @@ function Hero() {
           <span>{event.date}</span>
           <span>{event.location}</span>
         </p>
+        <Countdown />
         <button type="button" className="button" onClick={scrollToRegistration}>
           Register Now
         </button>

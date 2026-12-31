@@ -18,7 +18,13 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   color-scheme: dark;
+}
+
+/* Keeps the page still while a speaker window is open */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -117,6 +123,34 @@ ul {
   font-weight: 600;
 }
 
+/* Countdown */
+
+.countdown {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: 2.5rem;
+}
+
+.countdown-number {
+  display: block;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.countdown-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.countdown-started {
+  margin-bottom: 2.5rem;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
 /* About */
 
 .about-text {
@@ -180,9 +214,57 @@ ul {
 }
 
 .speaker-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 1.25rem;
   padding: 1.75rem;
   background: var(--surface);
   border-radius: 12px;
+  transition: background 0.2s;
+}
+
+/* The summary and full bio share one spot, so the card keeps its size when they swap */
+.speaker-summary,
+.speaker-full-bio {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.speaker-full-bio {
+  display: none;
+  opacity: 0;
+}
+
+.speaker-open {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Only for devices with a mouse; on touch screens a tap opens the full details */
+@media (hover: hover) {
+  .speaker-full-bio {
+    display: block;
+  }
+
+  .speaker-card:hover,
+  .speaker-card:has(.speaker-open:focus-visible) {
+    background: #2a2352;
+  }
+
+  .speaker-card:hover .speaker-summary,
+  .speaker-card:has(.speaker-open:focus-visible) .speaker-summary {
+    opacity: 0;
+  }
+
+  .speaker-card:hover .speaker-full-bio,
+  .speaker-card:has(.speaker-open:focus-visible) .speaker-full-bio {
+    opacity: 1;
+  }
 }
 
 .speaker-avatar {
@@ -202,9 +284,109 @@ ul {
   color: var(--text-muted);
 }
 
-.speaker-card .speaker-role {
+.speaker-card .speaker-full-bio {
+  color: var(--text);
+}
+
+.speaker-card .speaker-role,
+.modal .speaker-role {
   margin: 0.4rem 0 0.9rem;
   font-size: 0.95rem;
+  color: var(--cyan);
+}
+
+.social-links {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  justify-self: start;
+  margin-left: -0.75rem;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-muted);
+  border-radius: 8px;
+}
+
+.social-links a:hover {
+  color: var(--cyan);
+}
+
+.social-links svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Speaker window */
+
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 36rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.modal::backdrop {
+  background: rgb(5 5 15 / 0.8);
+}
+
+.modal-content {
+  position: relative;
+  padding: 2rem;
+}
+
+.modal h3 {
+  padding-right: 3rem;
+  font-size: 1.6rem;
+}
+
+.modal h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.modal-talks {
+  margin-bottom: 1rem;
+}
+
+.modal-talks li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 0;
+}
+
+.modal-talks time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
   color: var(--cyan);
 }
 
