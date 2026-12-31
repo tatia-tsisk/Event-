@@ -31,6 +31,10 @@ export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(getSavedLanguage)
   const t = translations[language]
 
+  // Some languages have several plural forms, e.g. Polish: 1 minuta, 2 minuty, 5 minut
+  const plural = (forms, value) =>
+    forms[new Intl.PluralRules(language).select(value)] ?? forms.other
+
   useEffect(() => {
     document.documentElement.lang = language
     document.title = t.pageTitle
@@ -38,7 +42,7 @@ export function LanguageProvider({ children }) {
   }, [language, t])
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t, plural }}>
       {children}
     </LanguageContext.Provider>
   )

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
+import SpotsBadge from './SpotsBadge'
 import { useLanguage } from '../LanguageContext'
 import { event } from '../data/event'
 
@@ -22,11 +23,10 @@ function validate(values) {
   return errors
 }
 
-function Registration() {
+function Registration({ spotsLeft, isRegistered, onRegister }) {
   const { t } = useLanguage()
   const [values, setValues] = useState({ fullName: '', email: '', company: '' })
   const [errors, setErrors] = useState({})
-  const [isRegistered, setIsRegistered] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -43,14 +43,15 @@ function Registration() {
     if (firstInvalid) {
       document.getElementById(firstInvalid.name).focus()
     } else {
-      setIsRegistered(true)
+      onRegister()
     }
   }
 
   return (
-    <section className="section section-alt" id="registration">
+    <section className="section" id="registration">
       <Reveal className="container">
         <h2>{t.registration.title}</h2>
+        <SpotsBadge spotsLeft={spotsLeft} />
         <div role="status">
           {isRegistered && (
             <div className="success">

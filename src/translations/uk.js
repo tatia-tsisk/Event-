@@ -16,6 +16,12 @@ export default {
     minutes: { one: 'Хвилина', few: 'Хвилини', many: 'Хвилин', other: 'Хвилини' },
     seconds: { one: 'Секунда', few: 'Секунди', many: 'Секунд', other: 'Секунди' },
   },
+  spotsLeft: {
+    one: (n) => `Залишилося лише ${n} місце`,
+    few: (n) => `Залишилося лише ${n} місця`,
+    many: (n) => `Залишилося лише ${n} місць`,
+    other: (n) => `Залишилося лише ${n} місця`,
+  },
   about: {
     title: 'Про подію',
     paragraphs: [
@@ -119,6 +125,11 @@ export default {
       },
     ],
   },
+  venue: {
+    title: 'Як нас знайти',
+    openMap: 'Відкрити в Google Картах',
+    mapTitle: 'Карта району проведення події',
+  },
   registration: {
     title: 'Реєстрація',
     fields: { fullName: 'Ім’я та прізвище', email: 'Електронна пошта', company: 'Компанія' },
@@ -131,5 +142,9 @@ export default {
     },
     successTitle: 'Вас зареєстровано!',
     successText: (name, eventName) => `Дякуємо, ${name}. До зустрічі на ${eventName}.`,
+  },
+  share: {
+    title: 'Поділитися подією',
+    on: (site) => `Поділитися в ${site}`,
   },
 }

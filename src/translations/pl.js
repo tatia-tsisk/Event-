@@ -16,6 +16,12 @@ export default {
     minutes: { one: 'Minuta', few: 'Minuty', many: 'Minut', other: 'Minuty' },
     seconds: { one: 'Sekunda', few: 'Sekundy', many: 'Sekund', other: 'Sekundy' },
   },
+  spotsLeft: {
+    one: (n) => `Zostało tylko ${n} miejsce`,
+    few: (n) => `Zostały tylko ${n} miejsca`,
+    many: (n) => `Zostało tylko ${n} miejsc`,
+    other: (n) => `Zostało tylko ${n} miejsca`,
+  },
   about: {
     title: 'O wydarzeniu',
     paragraphs: [
@@ -119,6 +125,11 @@ export default {
       },
     ],
   },
+  venue: {
+    title: 'Jak do nas trafić',
+    openMap: 'Otwórz w Mapach Google',
+    mapTitle: 'Mapa okolicy wydarzenia',
+  },
   registration: {
     title: 'Rejestracja',
     fields: { fullName: 'Imię i nazwisko', email: 'E-mail', company: 'Firma' },
@@ -131,5 +142,9 @@ export default {
     },
     successTitle: 'Rejestracja zakończona!',
     successText: (name, eventName) => `Dziękujemy, ${name}. Do zobaczenia na ${eventName}.`,
+  },
+  share: {
+    title: 'Udostępnij wydarzenie',
+    on: (site) => `Udostępnij w serwisie ${site}`,
   },
 }

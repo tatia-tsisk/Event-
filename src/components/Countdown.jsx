@@ -5,7 +5,7 @@ import { event } from '../data/event'
 const startTime = new Date(event.startsAt).getTime()
 
 function Countdown() {
-  const { language, t } = useLanguage()
+  const { t, plural } = useLanguage()
   const [now, setNow] = useState(Date.now())
 
   useEffect(() => {
@@ -19,10 +19,6 @@ function Countdown() {
     return <p className="countdown-started">{t.countdown.started}</p>
   }
 
-  // Some languages have several plural forms, e.g. Polish: 1 minuta, 2 minuty, 5 minut
-  const plural = new Intl.PluralRules(language)
-  const getLabel = (forms, value) => forms[plural.select(value)] ?? forms.other
-
   const units = [
     { forms: t.countdown.days, value: Math.floor(secondsLeft / 86400) },
     { forms: t.countdown.hours, value: Math.floor(secondsLeft / 3600) % 24 },
@@ -35,7 +31,7 @@ function Countdown() {
       {units.map((unit, index) => (
         <div key={index}>
           <span className="countdown-number">{String(unit.value).padStart(2, '0')}</span>
-          <span className="countdown-label">{getLabel(unit.forms, unit.value)}</span>
+          <span className="countdown-label">{plural(unit.forms, unit.value)}</span>
         </div>
       ))}
     </div>

@@ -16,6 +16,10 @@ export default {
     minutes: { one: 'Minute', other: 'Minutes' },
     seconds: { one: 'Second', other: 'Seconds' },
   },
+  spotsLeft: {
+    one: (n) => `Only ${n} spot left`,
+    other: (n) => `Only ${n} spots left`,
+  },
   about: {
     title: 'About the event',
     paragraphs: [
@@ -119,6 +123,11 @@ export default {
       },
     ],
   },
+  venue: {
+    title: 'How to find us',
+    openMap: 'Open in Google Maps',
+    mapTitle: 'Map of the venue area',
+  },
   registration: {
     title: 'Register',
     fields: { fullName: 'Full Name', email: 'Email', company: 'Company' },
@@ -131,5 +140,9 @@ export default {
     },
     successTitle: "You're registered!",
     successText: (name, eventName) => `Thanks, ${name}. See you at ${eventName}.`,
+  },
+  share: {
+    title: 'Share this event',
+    on: (site) => `Share on ${site}`,
   },
 }

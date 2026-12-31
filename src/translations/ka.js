@@ -16,6 +16,9 @@ export default {
     minutes: { other: 'წუთი' },
     seconds: { other: 'წამი' },
   },
+  spotsLeft: {
+    other: (n) => `დარჩა მხოლოდ ${n} ადგილი`,
+  },
   about: {
     title: 'ღონისძიების შესახებ',
     paragraphs: [
@@ -44,7 +47,7 @@ export default {
       },
       {
         title: 'პანელური დისკუსია: AI-ის პასუხისმგებლიანი გამოყენება',
-        details: 'James Whitfield და სხვა სპიკერები განიხილავენ კონფიდენციალურობას, სამართლიანობას და თქვენს კითხვებს.',
+        details: 'James Whitfield და სხვა სპიკერები განიხილავენ პირადი მონაცემების დაცვას, სამართლიანობას და თქვენს კითხვებს.',
       },
     ],
   },
@@ -119,6 +122,11 @@ export default {
       },
     ],
   },
+  venue: {
+    title: 'როგორ მოგვძებნოთ',
+    openMap: 'Google Maps-ში გახსნა',
+    mapTitle: 'ღონისძიების ადგილის რუკა',
+  },
   registration: {
     title: 'რეგისტრაცია',
     fields: { fullName: 'სახელი და გვარი', email: 'ელფოსტა', company: 'კომპანია' },
@@ -131,5 +139,9 @@ export default {
     },
     successTitle: 'თქვენ დარეგისტრირდით!',
     successText: (name, eventName) => `გმადლობთ, ${name}. შეხვედრამდე ღონისძიებაზე ${eventName}.`,
+  },
+  share: {
+    title: 'გააზიარეთ ღონისძიება',
+    on: (site) => `გაზიარება: ${site}`,
   },
 }

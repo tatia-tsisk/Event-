@@ -4,6 +4,11 @@ export const event = {
   name: 'Smart Work Forum 2027',
   // Used by the countdown: 09:30 in Krakow (+02:00 is the local time zone)
   startsAt: '2027-04-22T09:30:00+02:00',
+  // The venue is fictional, so the map shows the city. Put a real address here.
+  mapQuery: 'Krakow, Poland',
+  // Example numbers for the "spots left" badge. Use real ones for a real event.
+  capacity: 120,
+  registered: 97,
 }
 
 // Same order as the sessions in each translation file

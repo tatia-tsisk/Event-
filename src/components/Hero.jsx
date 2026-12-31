@@ -1,8 +1,9 @@
 import Countdown from './Countdown'
+import SpotsBadge from './SpotsBadge'
 import { useLanguage } from '../LanguageContext'
 import { event } from '../data/event'
 
-function Hero() {
+function Hero({ spotsLeft }) {
   const { t } = useLanguage()
 
   const scrollToRegistration = () => {
@@ -19,6 +20,7 @@ function Hero() {
           <span>{t.hero.location}</span>
         </p>
         <Countdown />
+        <SpotsBadge spotsLeft={spotsLeft} />
         <button type="button" className="button" onClick={scrollToRegistration}>
           {t.hero.register}
         </button>
