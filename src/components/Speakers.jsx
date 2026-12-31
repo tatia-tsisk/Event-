@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import Reveal from './Reveal'
 import SocialLinks from './SocialLinks'
 import SpeakerModal from './SpeakerModal'
+import { useLanguage } from '../LanguageContext'
 import { speakers } from '../data/event'
 
 function getInitials(name) {
@@ -11,12 +13,13 @@ function getInitials(name) {
 }
 
 function Speakers() {
+  const { t } = useLanguage()
   const [selected, setSelected] = useState(null)
 
   return (
     <section className="section" id="speakers">
-      <div className="container">
-        <h2>Speakers</h2>
+      <Reveal className="container">
+        <h2>{t.speakers.title}</h2>
         <ul className="speaker-grid">
           {speakers.map((speaker) => (
             <li key={speaker.name} className="speaker-card">
@@ -25,17 +28,17 @@ function Speakers() {
                   {getInitials(speaker.name)}
                 </div>
                 <h3>{speaker.name}</h3>
-                <p className="speaker-role">{speaker.role}</p>
-                <p>{speaker.bio}</p>
+                <p className="speaker-role">{t.speakers.people[speaker.id].role}</p>
+                <p>{t.speakers.people[speaker.id].bio}</p>
               </div>
               <p className="speaker-full-bio" aria-hidden="true">
-                {speaker.fullBio}
+                {t.speakers.people[speaker.id].fullBio}
               </p>
               {/* Invisible button covering the card, so a click anywhere opens the details */}
               <button
                 type="button"
                 className="speaker-open"
-                aria-label={`More about ${speaker.name}`}
+                aria-label={t.speakers.more(speaker.name)}
                 aria-haspopup="dialog"
                 onClick={() => setSelected(speaker)}
               />
@@ -43,7 +46,7 @@ function Speakers() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
       {selected && <SpeakerModal speaker={selected} onClose={() => setSelected(null)} />}
     </section>
   )

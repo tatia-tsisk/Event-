@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { faq } from '../data/event'
+import Reveal from './Reveal'
+import { useLanguage } from '../LanguageContext'
 
 function Faq() {
+  const { t } = useLanguage()
   const [openIndex, setOpenIndex] = useState(null)
 
   const toggle = (index) => {
@@ -9,11 +11,11 @@ function Faq() {
   }
 
   return (
-    <section className="section section-alt" id="faq">
-      <div className="container">
-        <h2>Questions and answers</h2>
+    <section className="section" id="faq">
+      <Reveal className="container">
+        <h2>{t.faq.title}</h2>
         <div className="faq-list">
-          {faq.map((item, index) => {
+          {t.faq.items.map((item, index) => {
             const isOpen = openIndex === index
             return (
               <div key={item.question} className="faq-item">
@@ -38,7 +40,7 @@ function Faq() {
             )
           })}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

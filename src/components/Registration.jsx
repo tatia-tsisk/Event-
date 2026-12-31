@@ -1,25 +1,29 @@
 import { useState } from 'react'
+import Reveal from './Reveal'
+import { useLanguage } from '../LanguageContext'
 import { event } from '../data/event'
 
 const fields = [
-  { name: 'fullName', label: 'Full Name', type: 'text', autoComplete: 'name' },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  { name: 'company', label: 'Company', type: 'text', autoComplete: 'organization' },
+  { name: 'fullName', type: 'text', autoComplete: 'name' },
+  { name: 'email', type: 'email', autoComplete: 'email' },
+  { name: 'company', type: 'text', autoComplete: 'organization' },
 ]
 
+// Returns error codes, so the messages can follow the chosen language
 function validate(values) {
   const errors = {}
-  if (!values.fullName.trim()) errors.fullName = 'Please enter your full name.'
+  if (!values.fullName.trim()) errors.fullName = 'nameRequired'
   if (!values.email.trim()) {
-    errors.email = 'Please enter your email.'
+    errors.email = 'emailRequired'
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email, like name@example.com.'
+    errors.email = 'emailInvalid'
   }
-  if (!values.company.trim()) errors.company = 'Please enter your company.'
+  if (!values.company.trim()) errors.company = 'companyRequired'
   return errors
 }
 
 function Registration() {
+  const { t } = useLanguage()
   const [values, setValues] = useState({ fullName: '', email: '', company: '' })
   const [errors, setErrors] = useState({})
   const [isRegistered, setIsRegistered] = useState(false)
@@ -44,16 +48,15 @@ function Registration() {
   }
 
   return (
-    <section className="section" id="registration">
-      <div className="container">
-        <h2>Register</h2>
+    <section className="section section-alt" id="registration">
+      <Reveal className="container">
+        <h2>{t.registration.title}</h2>
         <div role="status">
           {isRegistered && (
             <div className="success">
-              <h3>You're registered!</h3>
-              <p>
-                Thanks, {values.fullName.trim()}. See you at {event.name} on {event.date}.
-              </p>
+              <h3>{t.registration.successTitle}</h3>
+              <p>{t.registration.successText(values.fullName.trim(), event.name)}</p>
+              <p>{t.hero.date}</p>
             </div>
           )}
         </div>
@@ -61,7 +64,7 @@ function Registration() {
           <form className="form" onSubmit={handleSubmit} noValidate>
             {fields.map((field) => (
               <div key={field.name} className="form-field">
-                <label htmlFor={field.name}>{field.label}</label>
+                <label htmlFor={field.name}>{t.registration.fields[field.name]}</label>
                 <input
                   id={field.name}
                   name={field.name}
@@ -74,16 +77,16 @@ function Registration() {
                   aria-describedby={`${field.name}-error`}
                 />
                 <p id={`${field.name}-error`} className="form-error">
-                  {errors[field.name]}
+                  {t.registration.errors[errors[field.name]]}
                 </p>
               </div>
             ))}
             <button type="submit" className="button">
-              Complete registration
+              {t.registration.submit}
             </button>
           </form>
         )}
-      </div>
+      </Reveal>
     </section>
   )
 }

@@ -1,16 +1,19 @@
-import { about } from '../data/event'
+import Reveal from './Reveal'
+import { useLanguage } from '../LanguageContext'
 
 function About() {
+  const { t } = useLanguage()
+
   return (
     <section className="section" id="about">
-      <div className="container">
-        <h2>About the event</h2>
+      <Reveal className="container">
+        <h2>{t.about.title}</h2>
         <div className="about-text">
-          {about.map((paragraph) => (
+          {t.about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }
